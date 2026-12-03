@@ -1,76 +1,70 @@
-/* ============ CORES E TEMA ============ */
-:root{
-  --bg:#fff8f3;--card:#ffffff;--text:#2b1d16;--muted:#7a675c;--primary:#e4572e;--primary-text:#ffffff;--border:#f0ddd2;--ok:#1f9d55;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
+/* 1) VARIÁVEIS: as cores ficam num lugar só. Mudou aqui, muda o site todo. */
+:root {
+  --fundo: #130b09;
+  --cartao: #211512;
+  --vermelho: #dd2e1b;
+  --amarelo: #ffb800;
+  --texto: #f4f1ec;
+  --suave: #a9a39a;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#1b1410;--card:#261c16;--text:#f6ebe4;--muted:#b9a79b;--primary:#ff7a4d;--primary-text:#1b1410;--border:#3a2b22;--ok:#4cd08a;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#1b1410;--card:#261c16;--text:#f6ebe4;--muted:#b9a79b;--primary:#ff7a4d;--primary-text:#1b1410;--border:#3a2b22;--ok:#4cd08a;color-scheme:dark}
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Nunito", system-ui, sans-serif; line-height: 1.5; }
+h1, h2, h3 { font-family: "Lilita One", "Arial Black", sans-serif; font-weight: 400; margin: 0; }
 
-/* ============ BASE ============ */
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;padding-bottom:90px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+/* 2) TOPO */
+.hero { text-align: center; padding: 56px 20px 36px; background: radial-gradient(circle at 50% 0%, #4a1009 0%, var(--fundo) 70%); }
+.hero h1 { font-size: clamp(3rem, 12vw, 6rem); color: var(--amarelo); line-height: 1; text-shadow: 3px 3px 0 var(--vermelho); }
+.hero p { color: var(--suave); max-width: 32ch; margin: 12px auto 24px; }
+.botao { display: inline-block; background: var(--vermelho); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+.botao:focus-visible, .aba:focus-visible, .pedir:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 
-/* ============ CABEÇALHO ============ */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--border)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:1.3rem;margin:0}
-.badge{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--ok);color:#fff}
-.badge.off{background:#c0392b}
-.sub{margin:2px 0 10px;color:var(--muted);font-size:.85rem}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.chip{flex:none;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 14px;border-radius:99px;font-size:.9rem;cursor:pointer}
-.chip.on{background:var(--primary);color:var(--primary-text);border-color:var(--primary);font-weight:700}
+/* 3) ABAS (ficam coladas no topo ao rolar) */
+.abas { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--fundo); overflow-x: auto; border-bottom: 1px solid #2a2a2a; }
+.aba { flex: 0 0 auto; border: 2px solid #4a322c; background: none; color: var(--texto); font: inherit; font-weight: 700; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+.aba[aria-selected="true"] { background: var(--amarelo); border-color: var(--amarelo); color: #111; }
 
-/* ============ CARDÁPIO ============ */
-main{max-width:640px;margin:0 auto;padding:8px 16px}
-h2.cat{font-size:1rem;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
-.emoji{font-size:2.2rem;width:56px;height:56px;display:grid;place-items:center;background:var(--bg);border-radius:12px;flex:none}
-.info{flex:1;min-width:0}
-.info b{display:block}
-.info small{color:var(--muted);display:block}
-.price{font-weight:700;margin-top:4px}
+/* 4) LISTA DO CARDÁPIO */
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+.item { background: var(--cartao); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.item h3 { font-size: 1.25rem; color: var(--amarelo); }
+.item p { margin: 4px 0 12px; color: var(--suave); font-size: .95rem; }
+.precos { display: flex; flex-wrap: wrap; gap: 8px; }
+.pedir { display: inline-block; text-decoration: none; color: var(--texto); border: 2px solid var(--vermelho); border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: .95rem; }
+.pedir:hover { background: var(--vermelho); }
+.aviso { color: var(--suave); font-size: .9rem; margin: 0 0 16px; }
+[hidden] { display: none !important; }
+body { padding-bottom: 84px; }
+button.pedir { background: none; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
 
-/* ============ BOTÕES ============ */
-.btn{border:0;background:var(--primary);color:var(--primary-text);font-weight:700;padding:10px 16px;border-radius:10px;font-size:.95rem;cursor:pointer}
-.btn.full{width:100%;padding:14px;font-size:1rem}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-.btn.wa{background:#25d366;color:#0b2a17}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer}
-.step span{min-width:20px;text-align:center;font-weight:700}
+/* 4.1) CARRINHO: barra fixa embaixo + painel do pedido */
+.barra { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 10; display: flex; justify-content: space-between; align-items: center; max-width: 696px; margin: 0 auto; background: var(--amarelo); color: #1a1100; border: 0; border-radius: 14px; padding: 14px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.painel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; max-width: 720px; margin: 0 auto; max-height: 80vh; overflow-y: auto; background: var(--cartao); border-radius: 18px 18px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px #000a; }
+.painel h2 { font-size: 1.5rem; color: var(--amarelo); margin-bottom: 8px; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #3a2a25; }
+.linha small { display: block; color: var(--suave); }
+.qtd { display: flex; align-items: center; gap: 10px; }
+.qtd button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--vermelho); background: none; color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; margin: 16px 0; }
+.acoes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.link { background: none; border: 0; color: var(--suave); font: inherit; text-decoration: underline; cursor: pointer; padding: 12px 8px; }
+.barra:focus-visible, .qtd button:focus-visible, .link:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 
-/* ============ BARRA DO CARRINHO ============ */
-#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--border);z-index:6}
-#bar .btn{max-width:640px;margin:0 auto;display:flex;justify-content:space-between}
+/* 4.2) ENTREGA OU RETIRADA: dois quadrados + campos */
+.opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 140px)); gap: 10px; margin: 14px 0; }
+.opcao { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 8px; background: none; color: var(--texto); border: 2px solid #4a322c; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.opcao span { font-size: 2rem; line-height: 1; }
+.opcao[aria-pressed="true"] { border-color: var(--amarelo); background: #3a1c14; color: var(--amarelo); }
+.campos { display: grid; gap: 8px; margin-bottom: 8px; }
+.campos input { width: 100%; background: var(--fundo); color: var(--texto); border: 2px solid #4a322c; border-radius: 10px; padding: 11px 12px; font: inherit; }
+.opcao:focus-visible, .campos input:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.loja { color: var(--suave); margin: 0 0 8px; }
+.erro { color: #ff8a7a; margin: 0 0 8px; }
+.opcoes.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 380px; }
+.opcoes.tres .opcao { font-size: .95rem; }
+.rotulo { margin: 14px 0 0; font-weight: 700; }
 
-/* ============ JANELA (carrinho, dados, Pix) ============ */
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-#overlay[hidden]{display:none}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.sh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.sh-head h2{margin:0;font-size:1.2rem}
-.x{background:none;border:0;color:var(--text);font-size:1.4rem;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
-.tot{display:flex;justify-content:space-between;padding:6px 0;color:var(--muted)}
-.tot.big{color:var(--text);font-size:1.15rem;font-weight:800}
-
-/* ============ FORMULÁRIO ============ */
-label{display:block;font-weight:600;margin:12px 0 4px;font-size:.9rem}
-input[type=text],textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
-.opts{display:flex;gap:8px}
-.opt{flex:1;border:1px solid var(--border);background:var(--card);padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-weight:600}
-.opt.on{border-color:var(--primary);outline:2px solid var(--primary)}
-.err{color:#c0392b;font-size:.85rem;margin-top:8px;min-height:1em}
-
-/* ============ PIX ============ */
-.pixbox{background:var(--card);border:1px dashed var(--primary);border-radius:14px;padding:14px;margin:12px 0;text-align:center}
-.pixbox .v{font-size:1.8rem;font-weight:800;margin:4px 0}
-.pixbox input{text-align:center;margin:8px 0}
-ol{padding-left:20px;color:var(--muted)}
-.gap{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+footer { text-align: center; color: var(--suave); padding: 24px 16px 40px; border-top: 1px solid #2a2a2a; font-size: .9rem; }

@@ -1,20 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sabor da Esquina – Cardápio online</title>
+<title>Bacana Lanches – Cardápio</title>
+<meta name="description" content="Lanches tradicionais, hambúrgueres artesanais e porções. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="top"><h1 id="nome"></h1><span id="aberto" class="badge"></span></div>
-  <p class="sub" id="sub"></p>
-  <div class="chips" id="chips"></div>
+
+<header class="hero">
+  <h1>Bacana Lanches</h1>
+  <p>Lanches, hambúrgueres artesanais e porções. Escolha e peça pelo WhatsApp.</p>
+  <a class="botao" href="#cardapio">Ver cardápio</a>
 </header>
-<main id="menu"></main>
-<div id="bar" hidden><button class="btn full" id="verCarrinho"><span id="barQtd"></span><span id="barTotal"></span></button></div>
-<div id="overlay" hidden><div class="sheet" id="sheet"></div></div>
+
+<nav class="abas" id="abas" role="tablist" aria-label="Categorias do cardápio"></nav>
+
+<main id="cardapio">
+  <p class="aviso" id="aviso"></p>
+  <div id="lista"></div>
+</main>
+
+<footer>Bacana Lanches · Peça pelo WhatsApp</footer>
+
+<!-- Carrinho: a barra aparece quando tem item; o painel abre ao clicar nela -->
+<button class="barra" id="barra" hidden><span id="barraQtd"></span><span id="barraTotal"></span></button>
+<section class="painel" id="painel" hidden aria-label="Seu pedido">
+  <h2>Seu pedido</h2>
+  <div id="itens"></div>
+  <div class="opcoes" role="group" aria-label="Como receber o pedido">
+    <button class="opcao" id="optEntrega" aria-pressed="true"><span>🛵</span>Entrega</button>
+    <button class="opcao" id="optRetirada" aria-pressed="false"><span>🏪</span>Retirar no balcão</button>
+  </div>
+  <p class="loja" id="lojaEnd" hidden></p>
+  <div class="campos">
+    <input id="cNome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name">
+    <div class="campos" id="blocoEntrega">
+      <input id="cRua" placeholder="Rua e número" aria-label="Rua e número">
+      <input id="cBairro" placeholder="Bairro" aria-label="Bairro">
+      <input id="cRef" placeholder="Ponto de referência (opcional)" aria-label="Ponto de referência">
+    </div>
+  </div>
+  <p class="rotulo">Como quer pagar?</p>
+  <div class="opcoes tres" role="group" aria-label="Forma de pagamento">
+    <button class="opcao" data-pg="Pix" aria-pressed="false"><span>💠</span>Pix</button>
+    <button class="opcao" data-pg="Cartão" aria-pressed="false"><span>💳</span>Cartão</button>
+    <button class="opcao" data-pg="Dinheiro" aria-pressed="false"><span>💵</span>Dinheiro</button>
+  </div>
+  <div class="campos" id="blocoTroco" hidden>
+    <input id="cTroco" placeholder="Troco para quanto? (opcional)" aria-label="Troco para quanto">
+  </div>
+  <p class="erro" id="erro" hidden></p>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <div class="acoes">
+    <a class="botao" id="enviar" href="#">Enviar pelo WhatsApp</a>
+    <button class="link" id="fechar">Continuar escolhendo</button>
+    <button class="link" id="limpar">Limpar pedido</button>
+  </div>
+</section>
 
 <script src="script.js"></script>
 </body>
